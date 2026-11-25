@@ -1,0 +1,32 @@
+{
+  "requests": 518,
+  "model_calls": [
+    {
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 308,
+      "output_tokens": 601,
+      "seconds": 14.73,
+      "cost_usd": 0
+    },
+    {
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 278,
+      "output_tokens": 325,
+      "seconds": 7.83,
+      "cost_usd": 0
+    },
+    {
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 209,
+      "output_tokens": 245,
+      "seconds": 6.26,
+      "cost_usd": 0
+    }
+  ],
+  "cached_intents": 518,
+  "facts": 2392,
+  "warnings": []
+}

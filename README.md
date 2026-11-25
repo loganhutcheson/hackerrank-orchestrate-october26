@@ -1,157 +1,70 @@
-# HackerRank Orchestrate - October 2026
+# Ghost Data Still Exists — local deletion-audit agent
 
-## Ghost Data Still Exists
+A mostly-code audit pipeline with local AI interpretation and a bounded investigation agent. It reads participant-facing files under `dataset/` and writes `output.csv` at the repository root. It proposes remediation; it does not execute deletions.
 
-Build an AI agent that audits whether a user's personal data was actually deleted.
+## Setup
 
-A deletion workflow may report **Complete** while data still exists in databases, logs, support attachments, exports, search indexes, archives, or backups. Sync and restore processes may also bring deleted data back.
+Tested with Python 3.15, PyMuPDF 1.28.2, Tesseract, Ollama 0.40.10, and `muse-glimmer:30b-mlx` on an M4 Max with 48 GB memory. Python 3.10+ is required. The model download is about 19 GB. Weights, caches and dataset are supplied separately and are not bundled.
 
-For each request, the agent must first determine whether deletion was actually requested. It then returns `COMPLETE`, `INCOMPLETE`, or `NOT_APPLICABLE`, reports any remaining data or recreation risk, and produces the ordered remediation and verification steps required to finish an authorized deletion safely.
+On macOS:
 
-Read [`problem_statement.md`](./problem_statement.md) for the complete challenge contract.
-
----
-
-## Quick Start
-
-Clone the repository and move into the project directory:
-
-```bash
-git clone https://github.com/interviewstreet/hackerrank-orchestrate-october26.git
-cd hackerrank-orchestrate-october26
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+brew install tesseract ollama
 ```
 
-Start your AI coding tool from the **repository root** so it automatically reads [`AGENTS.md`](./AGENTS.md) and logs your session turns to `log.txt` in the root directory.
+Start the local server in one terminal, unless already running:
 
-Build your solution in `code/main.py`, or use another language and document its setup and run command clearly in your README.
-
-Your solution must:
-
-- Read the input files from `dataset/`
-- Generate one prediction row for every request in `dataset/deletion_requests.csv`
-- Write the final predictions to `output.csv` in the repository root
-
-Run the starter Python entry point with:
-
-```bash
-python3 code/main.py
+```sh
+OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_CONTEXT_LENGTH=16384 ollama serve
 ```
 
-The blank template at `dataset/output.csv` is provided as a reference. Your final generated file for submission must be the root-level `output.csv`.
+In another terminal, from the repository root:
 
-
-## Dataset
-
-All participant-facing files are in `dataset/`:
-
-| File | Contents |
-| --- | --- |
-| `deletion_requests.csv` | 518 requests |
-| `sample_deletion_requests.csv` | 32 sample requests |
-| `sample_output.csv` | Correct sample answers |
-| `user_identities.csv` | Current user identities |
-| `user_audit_log.csv` | Historical identity changes |
-| `system_activity.csv` | Activity across services and data processes |
-| `deletion_rules.csv` | Required treatment for each data category |
-| `evidence_files.csv` | Manifest of supplied evidence files |
-| `output.csv` | Blank output template |
-
-Evidence is stored under `dataset/evidence/` and may include PDFs, images, logs, JSON, plain text, or SQL snapshot exports. SQL captures may contain a primary database, regional replicas, a reporting replica, or a failover replica so replication drift can be investigated directly. The `.sql` files are readable as text and executable with SQLite.
-
-Only `deletion_requests.csv` requires answers. The other files provide evidence and context.
-
----
-
-## Output
-
-Create `output.csv` with these columns in this exact order:
-
-```text
-case_id,deletion_status,steps_json
+```sh
+ollama pull muse-glimmer:30b-mlx
+.venv/bin/python code/main.py
 ```
 
-Produce exactly one row per request. `deletion_status` is `COMPLETE`, `INCOMPLETE`, or `NOT_APPLICABLE`. `steps_json` is an ordered JSON array containing findings, remediation actions, and verification checks. Use an empty array (`[]`) for `NOT_APPLICABLE`. Evidence references may be a `file_id`, `activity_id`, or `audit_id`. Determine the resource state at `audit_at` from the available evidence; reported workflow statuses and operation results are claims. Use `dataset/sample_output.csv` as the format reference.
+The first run interprets 15 business artifacts and batches ambiguous request texts. It can take several minutes locally. Later runs reuse content-addressed model and extraction caches. No API credentials or hosted inference are required. `AUDIT_MODEL` can select another model available through the same local API; it must support the JSON prompts and image inputs. On Linux/Windows install Tesseract and Ollama through their platform installers, use a supported local multimodal model, and adjust the virtual-environment Python command. The tested MLX model is intended for Apple Silicon; other platforms have not been validated.
 
-The final file must contain 518 data rows sorted by `case_id` (plus the header row). The grader parses `steps_json` as JSON, so object-key order and whitespace do not matter; array order does. Order findings, remediation, and verification in that phase order. Within a phase, follow the operation order in the problem statement, then sort by `system_id` and `resource_id`.
+## Evaluate and package
 
----
-
-## Evaluation
-
-`output.csv` will be compared with hidden canonical answers. Scoring considers:
-
-- deletion assessment accuracy;
-- current and historical identity resolution;
-- discovery of remaining data and recreation risks;
-- correct policy application and evidence references; and
-- completeness and ordering of remediation and verification steps.
-
-Your `code.zip` must include:
-
-```text
-code/evaluation/evaluation_report.md
-code/evaluation/usage_report.md
+```sh
+.venv/bin/python code/main.py --samples
+.venv/bin/python code/evaluation/main.py
+.venv/bin/python -m unittest discover -s code/evaluation -p 'test_*.py' -v
+.venv/bin/python code/evaluation/check_agent.py
+.venv/bin/python code/evaluation/check_link_agent.py
+.venv/bin/python code/evaluation/replay_tombstone.py --case-id case_31
+.venv/bin/python code/package_submission.py
 ```
 
-- `evaluation_report.md` must cover case, row, field, and sequence accuracy, at least three additional evaluation cases created by you, failures found, and improvements made.
-- `usage_report.md` must cover the final full-dataset run, including model providers and names, model calls, input and output tokens, total and average tokens per request, and estimated total and per-request cost. Include per-model and overall totals when using multiple models.
+The evaluator alone reads public sample answers. Prediction code never reads them. The agent demonstration uses a participant-created fixture with unfamiliar field names and a new ID format; it runs actual local inference. Tests and demonstration definitions are included in source.
 
-**Important:** Place `evaluation_report.md` and `usage_report.md` inside `code/evaluation/` (matching `code/evaluation/main.py` in this starter layout), write your complete evaluation metrics, custom evaluation test cases, and token/cost breakdowns directly inside those Markdown files, and keep prompts in source code or Markdown files. Automated code evaluation ignores raw data files (`.csv`, `.tsv`, `.json`, `.jsonl`, `.sql`, `.log`), so content stored only in those formats will not be visible to the code judge or AI interviewer.
+`code.zip` contains source, prompts, requirements, this README, and Markdown evaluation/usage/coverage reports. Required reports appear under both `evaluation/` and `code/evaluation/` inside the archive. The final prediction file and root `log.txt` are separate submission artifacts. The packager excludes dataset, caches, environments, credentials and nested archives.
 
----
+## How the agent works
 
-## Chat Transcript
+1. Python extracts JSON records, primary/replica SQL snapshots, correlated event traces, PDFs and OCR. Glimmer interprets business artifacts row by row; a source check rejects unsupported resource IDs.
+2. Identity matching combines current and historical email, phone, hash and stable references. Evidence and relationship links are filtered by the audit cutoff. Pre-request evidence supports discovery rather than proving that a copy survived a subsequent deletion request.
+3. Python applies the supplied policy and generates findings, ordered remediation and verification. A clean primary read does not clear a known replica. Successful workflow claims do not prove deletion. Tombstones preserve their stable reference while direct identifiers are removed.
+4. Missing coverage or a subject hit in unparsed structured evidence activates the investigation agent. It chooses search/read tools, observes the results and submits candidate facts. For tombstones it loads `AUDIT_TOMBSTONE.md` and can call `check_record`, `check_profile_absence` and `check_coverage`. These tools combine inspection and validation, returning PROVEN, VIOLATED or UNKNOWN receipts. Empty arrays retain their source and scope metadata; zero rows alone do not prove absence. The agent cannot run shell commands or modify records.
+   When the original account link is missing, it also loads `skills/link-account/SKILL.md`. Search includes timestamp-filtered activity/history CSV rows and paginates matches. The agent proposes a chain of exact JSON record pointers and field joins; `check_account_link` checks those records, time, field roles, shared references and conflicting stable owners. A successful link registers ownership only; a separate state observation must prove absence. Unsupported schemas, missing joins or conflicts remain explicit gaps. Repeated tool calls receive corrective feedback. Python reserves final coverage/finish calls and stops early when checked obligations pass; traces distinguish wrapper actions from agent choices.
+5. The final output is checked for request coverage, allowed phases/operations/states, step numbering, ordering and evidence timestamps. Inference and investigation traces support review and token accounting.
 
-This repository includes [`AGENTS.md`](./AGENTS.md), which instructs compatible AI coding tools to append conversation summaries to `log.txt` in the repository root:
+Agent defaults are at most 12 reviewed cases and 8 model/tool rounds per case. Adjust with `--agent-max-cases` and `--agent-rounds`; zero cases disables the model fallback, but never disables the deterministic completeness gate. The worked replay and refreshed full/sample runs use eight rounds; tombstone investigations reserve two for Python's coverage/finish actions. `--cache-only` forbids new model calls and fails if required cached interpretations or agent actions are unavailable. Source-extraction errors abort before overwriting predictions; `--allow-extraction-errors` explicitly permits a partial diagnostic run.
 
-| Platform | Path |
-| --- | --- |
-| macOS / Linux | `<repo root>/log.txt` |
-| Windows | `<repo root>\log.txt` |
+The tombstone wrapper checks profile absence, redaction, required retained records, and discovered copies/risks. Every applicable obligation must be PROVEN before COMPLETE is allowed. UNKNOWN is internal uncertainty, conservatively mapped to INCOMPLETE because the submission has no unknown status; reports distinguish this from observed violations, and the program never invents a finding to fill the gap. A structured snapshot must explicitly declare completeness and scope before its missing rows can certify absence; a SQL table export is checked within its named table scope, not as proof about every database.
 
-- Always launch your AI coding agent from the repository root (or explicitly ask it to read `./AGENTS.md` first) so every turn is logged to `log.txt` with the required `User Prompt`, `Agent Response Summary`, `Actions`, and `Context` sections.
-- Upload `log.txt` directly as your `chat_transcript` submission on HackerRank.
-- Do not include API keys, tokens, credentials, or secrets in prompts, code, configuration, or `log.txt`.
+## Reports and limitations
 
----
+- `code/evaluation/evaluation_report.md`: status, step, field, complete-row and sequence metrics; custom cases; failure analysis.
+- `code/evaluation/usage_report.md`: final-run new calls and attributed cached preparation, tokens and API cost.
+- `code/evaluation/coverage_report.md`: unresolved cases, extraction warnings and investigation counts.
+- `code/evaluation/agent_variance_report.md`: actual local-model schema-variance demonstration.
+- `code/evaluation/tombstone_replay.md`: worked-case tool calls, proof receipts, and remaining scope/identity gaps.
+- `code/evaluation/link_skill_report.md`: actual local-model account-link trials, before/after audit results, rejected/conflicting paths and tool arguments.
 
-## Packaging `code.zip` and Submission
-
-| Item | Description |
-| --- | --- |
-| `code.zip` | Runnable solution, prompts, configuration, `README.md`, and `evaluation/` reports |
-| `output.csv` | One answer row for each of the 518 requests in `dataset/deletion_requests.csv` |
-| `chat_transcript` | The root `log.txt` file generated by your coding agent |
-| AI interview | Live explanation of your architecture, approach, and evaluation |
-
-You may use any programming language, model, framework, or retrieval approach. Include clear setup and execution instructions in `README.md` inside `code.zip`.
-
-To package `code.zip` from the repository root without bundling the dataset:
-
-**macOS / Linux:**
-
-```bash
-zip -r code.zip README.md code -x "*/__pycache__/*" "*/.venv/*" "*/venv/*" "*/node_modules/*" "*/.git/*" "*/.DS_Store"
-```
-
-**Windows (PowerShell):**
-
-```powershell
-Compress-Archive -Path README.md, code -DestinationPath code.zip -Force
-```
-
-When packaging `code.zip`:
-
-- Keep your evaluation reports in `code/evaluation/` so they are bundled automatically with `code` (or add `evaluation` to the archive command above if you placed them in a top-level `evaluation/` directory).
-- Do **not** include `dataset/`, virtual environments (`.venv`, `venv`, `node_modules`), or build caches (`__pycache__`). On Windows, keep `.venv` at the repository root (outside `code/`) and remove any `code/__pycache__` folders before running `Compress-Archive`.
-- Do **not** include nested archives (`.zip`, `.tar`, `.gz`, `.tgz`, `.7z`, `.rar`) inside `code.zip` — submissions containing nested archive files will be rejected.
-
-Before submitting, confirm that:
-
-- `output.csv` has the exact header `case_id,deletion_status,steps_json` and contains all 518 data rows sorted by `case_id`;
-- every `steps_json` value is a valid JSON array with consecutive step numbers starting at `1`;
-- findings cite valid evidence IDs, and `COMPLETE` verification steps cite evidence proving the current state;
-- proposed remediation and future verification steps use an empty `evidence_id` (`""`);
-- `code.zip` includes your runnable code, `README.md`, `code/evaluation/evaluation_report.md`, and `code/evaluation/usage_report.md`;
-- `log.txt` follows the `AGENTS.md` turn format and is uploaded to the `chat_transcript` slot; and
-- no API keys, credentials, real personal data, or sensitive configuration values are included.
+Full-dataset answers are hidden, so sample accuracy is the available correctness measure. The agent cannot reconstruct missing identity links or prove an unobserved state. Unsupported cases remain conservative and are called out in coverage diagnostics. Conditional retention interpretation and incomplete/cross-system evidence remain limitations. Caches are not golden labels: they store model outputs keyed by source content, model and prompt, and are excluded from the archive. All source paths resolve relative to this repository, not the current working directory.

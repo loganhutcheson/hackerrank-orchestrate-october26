@@ -1,0 +1,70 @@
+{
+  "model": "muse-glimmer:30b-mlx",
+  "interpretation": {
+    "passed": true,
+    "attempts": [
+      {
+        "seconds": 6.07,
+        "input_tokens": 163,
+        "output_tokens": 168,
+        "answer": {
+          "authorized": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "raw_answer": "{\"authorized\":[true,true,false,false,false,false]}",
+        "done_reason": "stop",
+        "passed": true
+      }
+    ]
+  },
+  "extraction": {
+    "passed": true,
+    "attempts": [
+      {
+        "seconds": 6.87,
+        "input_tokens": 303,
+        "output_tokens": 260,
+        "answer": {
+          "identity": "mateo.alvarez@gmail.com",
+          "resource_id": "account_1084",
+          "system_id": "account_service",
+          "timestamp": "2026-08-12T09:00:00Z",
+          "evidence_id": "evidence_13"
+        },
+        "raw_answer": "{\n  \"identity\": \"mateo.alvarez@gmail.com\",\n  \"resource_id\": \"account_1084\",\n  \"system_id\": \"account_service\",\n  \"timestamp\": \"2026-08-12T09:00:00Z\",\n  \"evidence_id\": \"evidence_13\"\n}\n",
+        "done_reason": "stop",
+        "passed": true
+      }
+    ]
+  },
+  "memory_pressure": "The system has 51539607552 (3145728 pages with a page size of 16384).\n\nStats: \nPages free: 53692 \nPages purgeable: 758 \nPages purged: 13734545 \n\nSwap I/O:\nSwapins: 4 \nSwapouts: 40 \n\nPage Q counts:\nPages active: 631708 \nPages inactive: 629128 \nPages speculative: 642 \nPages throttled: 0 \nPages wired down: 1420768 \n\nCompressor Stats:\nPages used by compressor: 351482 \nPages decompressed: 7626500 \nPages compressed: 12160876 \n\nFile I/O:\nPageins: 40178421 \nPageouts: 11612 \n\nSystem-wide memory free percentage: 42%\n",
+  "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)\n",
+  "loaded_models": {
+    "models": [
+      {
+        "name": "muse-glimmer:30b-mlx",
+        "model": "muse-glimmer:30b-mlx",
+        "size": 19118651332,
+        "digest": "015fa21845bead56096c2f8773aff7a2047063507fe82897e662ad544c5b2fa6",
+        "details": {
+          "parent_model": "",
+          "format": "safetensors",
+          "family": "",
+          "families": null,
+          "parameter_size": "",
+          "quantization_level": ""
+        },
+        "expires_at": "2026-10-24T13:57:56.042246-04:00",
+        "size_vram": 19118651332,
+        "context_length": 65536,
+        "runner": "mlx"
+      }
+    ]
+  }
+}

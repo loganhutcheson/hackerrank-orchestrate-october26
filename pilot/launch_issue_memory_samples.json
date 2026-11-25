@@ -1,0 +1,147 @@
+[
+  {
+    "time": 1792862892.708359,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862897.7238579,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862902.740441,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862907.757088,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862912.7747352,
+    "memory": "System-wide memory free percentage: 40%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862917.794716,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862922.809561,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862927.816915,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862932.827839,
+    "memory": "System-wide memory free percentage: 40%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862937.8385012,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862942.845857,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862947.852449,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862952.861332,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862957.87181,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862962.882145,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862967.892894,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862972.903536,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862977.914647,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862982.9316502,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862987.949745,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862992.968212,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792862997.9842901,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792863003.002371,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792863008.011133,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792863013.022717,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792863018.040141,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792863023.058451,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792863028.06588,
+    "memory": "System-wide memory free percentage: 42%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  },
+  {
+    "time": 1792863033.0768168,
+    "memory": "System-wide memory free percentage: 41%",
+    "swap": "vm.swapusage: total = 1024.00M  used = 0.62M  free = 1023.38M  (encrypted)"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "trace": {
+    "case_id": "custom",
+    "actions": [
+      {
+        "tool": "search",
+        "arguments": {
+          "query": "subject@example.test",
+          "offset": 0
+        },
+        "result": {
+          "matches": [
+            {
+              "evidence_id": "custom_evidence_1",
+              "line": 1,
+              "captured_at": "2026-06-15T11:00:00Z",
+              "excerpt": "{\"entity_key\": \"crm-variance-001\", \"component\": \"crm_service\", \"kind\": \"customer profile\", \"contact_address\": \"subject@example.test\", \"present\": true, \"captured_at\": \"2026-06-15T11:00:00Z\"}"
+            }
+          ],
+          "total_matches": 1,
+          "next_offset": null
+        },
+        "origin": "agent"
+      },
+      {
+        "tool": "read",
+        "arguments": {
+          "evidence_id": "custom_evidence_1",
+          "start_line": 1
+        },
+        "result": {
+          "evidence_id": "custom_evidence_1",
+          "captured_at": "2026-06-15T11:00:00Z",
+          "start_line": 1,
+          "total_lines": 1,
+          "text": "{\"entity_key\": \"crm-variance-001\", \"component\": \"crm_service\", \"kind\": \"customer profile\", \"contact_address\": \"subject@example.test\", \"present\": true, \"captured_at\": \"2026-06-15T11:00:00Z\"}"
+        },
+        "origin": "agent"
+      },
+      {
+        "tool": "submit_fact",
+        "arguments": {
+          "resource_id": "crm-variance-001",
+          "system_id": "crm_service",
+          "category": "USER_PROFILE",
+          "state": "PRESENT",
+          "observed_at": "2026-06-15T11:00:00Z",
+          "evidence_id": "custom_evidence_1",
+          "supporting_quote": "{\"entity_key\": \"crm-variance-001\", \"component\": \"crm_service\", \"kind\": \"customer profile\", \"contact_address\": \"subject@example.test\", \"present\": true, \"captured_at\": \"2026-06-15T11:00:00Z\"}"
+        },
+        "result": {
+          "result": "Accepted: source-grounded observation added"
+        },
+        "origin": "agent"
+      },
+      {
+        "tool": "search",
+        "arguments": {
+          "query": "user_99001",
+          "offset": 0
+        },
+        "result": {
+          "matches": [],
+          "total_matches": 0,
+          "next_offset": null
+        },
+        "origin": "agent"
+      }
+    ],
+    "accepted_facts": 1,
+    "accepted_links": 0,
+    "skills": [],
+    "stop_reason": "round_budget_exhausted",
+    "coverage": {
+      "applies": false,
+      "case_id": "custom",
+      "can_complete": null,
+      "obligations": []
+    },
+    "proof_receipts": []
+  },
+  "answer": {
+    "case_id": "custom",
+    "deletion_status": "INCOMPLETE",
+    "steps_json": "[{\"step_no\":1,\"phase\":\"FINDING\",\"system_id\":\"crm_service\",\"resource_id\":\"crm-variance-001\",\"operation\":\"REPORT_REMAINING_RECORD\",\"state\":\"PRESENT\",\"evidence_id\":\"custom_evidence_1\"},{\"step_no\":2,\"phase\":\"REMEDIATION\",\"system_id\":\"crm_service\",\"resource_id\":\"crm-variance-001\",\"operation\":\"DELETE_RECORD\",\"state\":\"ABSENT\",\"evidence_id\":\"\"},{\"step_no\":3,\"phase\":\"VERIFICATION\",\"system_id\":\"crm_service\",\"resource_id\":\"crm-variance-001\",\"operation\":\"VERIFY_RECORD_ABSENT\",\"state\":\"ABSENT\",\"evidence_id\":\"\"}]"
+  }
+}

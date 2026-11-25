@@ -1,0 +1,2188 @@
+{
+  "results": [
+    {
+      "case": "direct",
+      "passed": true,
+      "expected_status": "COMPLETE",
+      "before": {
+        "case_id": "link-direct",
+        "deletion_status": "INCOMPLETE",
+        "steps_json": "[{\"step_no\":1,\"phase\":\"VERIFICATION\",\"system_id\":\"security_service\",\"resource_id\":\"audit_record_99001\",\"operation\":\"VERIFY_RECORD_PRESENT\",\"state\":\"PRESENT\",\"evidence_id\":\"\"},{\"step_no\":2,\"phase\":\"VERIFICATION\",\"system_id\":\"identity_service\",\"resource_id\":\"tombstone_99001\",\"operation\":\"VERIFY_RECORD_REDACTED\",\"state\":\"REDACTED\",\"evidence_id\":\"\"}]"
+      },
+      "after": {
+        "case_id": "link-direct",
+        "deletion_status": "COMPLETE",
+        "steps_json": "[{\"step_no\":1,\"phase\":\"VERIFICATION\",\"system_id\":\"account_service\",\"resource_id\":\"acct-cobalt-7\",\"operation\":\"VERIFY_RECORD_ABSENT\",\"state\":\"ABSENT\",\"evidence_id\":\"fixture\"},{\"step_no\":2,\"phase\":\"VERIFICATION\",\"system_id\":\"security_service\",\"resource_id\":\"audit_record_99001\",\"operation\":\"VERIFY_RECORD_PRESENT\",\"state\":\"PRESENT\",\"evidence_id\":\"fixture\"},{\"step_no\":3,\"phase\":\"VERIFICATION\",\"system_id\":\"identity_service\",\"resource_id\":\"tombstone_99001\",\"operation\":\"VERIFY_RECORD_REDACTED\",\"state\":\"REDACTED\",\"evidence_id\":\"fixture\"}]"
+      },
+      "initial_coverage": {
+        "applies": true,
+        "case_id": "link-direct",
+        "can_complete": false,
+        "obligations": [
+          {
+            "check": "original_profile_absence",
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "resource_id": null,
+            "result": "UNKNOWN",
+            "proof_ids": [
+              "cf38965c12cc3d2189108a27"
+            ],
+            "reasons": [
+              "The original account resource ID remains ungrounded"
+            ]
+          },
+          {
+            "check": "record_policy",
+            "system_id": "identity_service",
+            "resource_id": "tombstone_99001",
+            "category": "ACCOUNT_TOMBSTONE",
+            "copy": "primary",
+            "result": "PROVEN",
+            "proof_ids": [
+              "c365645abad6a3c5ab6765f3"
+            ],
+            "reasons": []
+          },
+          {
+            "check": "record_policy",
+            "system_id": "security_service",
+            "resource_id": "audit_record_99001",
+            "category": "SECURITY_AUDIT_LOG",
+            "copy": "primary",
+            "result": "PROVEN",
+            "proof_ids": [
+              "8342899306e3238c1144253a"
+            ],
+            "reasons": []
+          }
+        ]
+      },
+      "trace": {
+        "case_id": "link-direct",
+        "actions": [
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "subject@example.test",
+              "offset": 0
+            },
+            "result": {
+              "matches": [
+                {
+                  "evidence_id": "identity-map",
+                  "line": 4,
+                  "captured_at": "2026-06-13T11:00:00Z",
+                  "excerpt": "      \"contact_address\": \"subject@example.test\","
+                }
+              ],
+              "total_matches": 1,
+              "next_offset": null
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "read",
+            "arguments": {
+              "evidence_id": "identity-map",
+              "start_line": 1
+            },
+            "result": {
+              "evidence_id": "identity-map",
+              "captured_at": "2026-06-13T11:00:00Z",
+              "start_line": 1,
+              "total_lines": 9,
+              "text": "{\n  \"mappings\": [\n    {\n      \"contact_address\": \"subject@example.test\",\n      \"profile_id\": \"acct-cobalt-7\",\n      \"component\": \"account_service\"\n    }\n  ]\n}"
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "check_account_link",
+            "arguments": {
+              "chain": [
+                {
+                  "evidence_id": "identity-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "contact_address",
+                  "to_field": "profile_id"
+                }
+              ]
+            },
+            "result": {
+              "tool": "check_account_link",
+              "result": "PROVEN",
+              "case_id": "link-direct",
+              "audit_at": "2026-06-15T12:00:00Z",
+              "resource_id": "acct-cobalt-7",
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "state": null,
+              "evidence_id": "identity-map",
+              "observed_at": "2026-06-13T11:00:00Z",
+              "captured_at": "2026-06-13T11:00:00Z",
+              "source_pointer": "/mappings/0",
+              "scope": null,
+              "observation": {
+                "relationship": "subject_to_account",
+                "state_not_inferred": true
+              },
+              "reasons": [],
+              "relationship_only": true,
+              "chain": [
+                {
+                  "evidence_id": "identity-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "contact_address",
+                  "to_field": "profile_id",
+                  "from_value": "subject@example.test",
+                  "to_value": "acct-cobalt-7",
+                  "observed_at": "2026-06-13T11:00:00Z",
+                  "captured_at": "2026-06-13T11:00:00Z"
+                }
+              ],
+              "proof_id": "18a9f667f6de05e8dec0f696"
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "check_coverage",
+            "arguments": {},
+            "result": {
+              "applies": true,
+              "case_id": "link-direct",
+              "can_complete": true,
+              "obligations": [
+                {
+                  "check": "original_profile_absence",
+                  "system_id": "account_service",
+                  "category": "USER_PROFILE",
+                  "resource_id": "acct-cobalt-7",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "7944f48036cc04cc3f23ddf7"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "identity_service",
+                  "resource_id": "tombstone_99001",
+                  "category": "ACCOUNT_TOMBSTONE",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "c365645abad6a3c5ab6765f3"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "security_service",
+                  "resource_id": "audit_record_99001",
+                  "category": "SECURITY_AUDIT_LOG",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "8342899306e3238c1144253a"
+                  ],
+                  "reasons": []
+                }
+              ]
+            },
+            "origin": "wrapper"
+          },
+          {
+            "tool": "finish",
+            "arguments": {
+              "reason": "All applicable obligations are proven."
+            },
+            "result": {
+              "reason": "All applicable obligations are proven."
+            },
+            "coverage": {
+              "applies": true,
+              "case_id": "link-direct",
+              "can_complete": true,
+              "obligations": [
+                {
+                  "check": "original_profile_absence",
+                  "system_id": "account_service",
+                  "category": "USER_PROFILE",
+                  "resource_id": "acct-cobalt-7",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "7944f48036cc04cc3f23ddf7"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "identity_service",
+                  "resource_id": "tombstone_99001",
+                  "category": "ACCOUNT_TOMBSTONE",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "c365645abad6a3c5ab6765f3"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "security_service",
+                  "resource_id": "audit_record_99001",
+                  "category": "SECURITY_AUDIT_LOG",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "8342899306e3238c1144253a"
+                  ],
+                  "reasons": []
+                }
+              ]
+            },
+            "origin": "wrapper"
+          }
+        ],
+        "accepted_facts": 0,
+        "accepted_links": 1,
+        "skills": [
+          "link-account"
+        ],
+        "stop_reason": "wrapper_closed",
+        "playbook": "AUDIT_TOMBSTONE.md",
+        "coverage": {
+          "applies": true,
+          "case_id": "link-direct",
+          "can_complete": true,
+          "obligations": [
+            {
+              "check": "original_profile_absence",
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "resource_id": "acct-cobalt-7",
+              "result": "PROVEN",
+              "proof_ids": [
+                "7944f48036cc04cc3f23ddf7"
+              ],
+              "reasons": []
+            },
+            {
+              "check": "record_policy",
+              "system_id": "identity_service",
+              "resource_id": "tombstone_99001",
+              "category": "ACCOUNT_TOMBSTONE",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "c365645abad6a3c5ab6765f3"
+              ],
+              "reasons": []
+            },
+            {
+              "check": "record_policy",
+              "system_id": "security_service",
+              "resource_id": "audit_record_99001",
+              "category": "SECURITY_AUDIT_LOG",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "8342899306e3238c1144253a"
+              ],
+              "reasons": []
+            }
+          ]
+        },
+        "proof_receipts": [
+          {
+            "tool": "check_record",
+            "result": "PROVEN",
+            "case_id": "link-direct",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "tombstone_99001",
+            "system_id": "identity_service",
+            "category": "ACCOUNT_TOMBSTONE",
+            "state": "REDACTED",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/records/tombstone_99001",
+            "scope": null,
+            "observation": {
+              "record": {
+                "resource_id": "tombstone_99001",
+                "subject_reference": "user_99001",
+                "name": null,
+                "email": null,
+                "phone": null,
+                "email_hash": null,
+                "account_status": "DELETED"
+              },
+              "exposed_fields": [],
+              "missing_field_groups": [],
+              "stable_reference_preserved": true
+            },
+            "reasons": [],
+            "proof_id": "c365645abad6a3c5ab6765f3"
+          },
+          {
+            "tool": "check_record",
+            "result": "PROVEN",
+            "case_id": "link-direct",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "audit_record_99001",
+            "system_id": "security_service",
+            "category": "SECURITY_AUDIT_LOG",
+            "state": "PRESENT",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/records/audit_record_99001",
+            "scope": null,
+            "observation": {
+              "record": {
+                "resource_id": "audit_record_99001",
+                "subject_reference": "user_99001",
+                "event_name": "ACCOUNT_DELETION_REVIEWED",
+                "retention_until": "2030-01-01T00:00:00Z"
+              }
+            },
+            "reasons": [],
+            "proof_id": "8342899306e3238c1144253a"
+          },
+          {
+            "tool": "check_profile_absence",
+            "result": "UNKNOWN",
+            "case_id": "link-direct",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": null,
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": null,
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/snapshots/0/records",
+            "scope": {
+              "kind": "collection",
+              "system_id": "account_service",
+              "collection": "customer_profiles"
+            },
+            "observation": {
+              "row_count": 0,
+              "matched_count": 0,
+              "matched_resource_ids": []
+            },
+            "reasons": [
+              "The original account resource ID remains ungrounded"
+            ],
+            "proof_id": "cf38965c12cc3d2189108a27"
+          },
+          {
+            "tool": "check_account_link",
+            "result": "PROVEN",
+            "case_id": "link-direct",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "acct-cobalt-7",
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": null,
+            "evidence_id": "identity-map",
+            "observed_at": "2026-06-13T11:00:00Z",
+            "captured_at": "2026-06-13T11:00:00Z",
+            "source_pointer": "/mappings/0",
+            "scope": null,
+            "observation": {
+              "relationship": "subject_to_account",
+              "state_not_inferred": true
+            },
+            "reasons": [],
+            "relationship_only": true,
+            "chain": [
+              {
+                "evidence_id": "identity-map",
+                "source_pointer": "/mappings/0",
+                "from_field": "contact_address",
+                "to_field": "profile_id",
+                "from_value": "subject@example.test",
+                "to_value": "acct-cobalt-7",
+                "observed_at": "2026-06-13T11:00:00Z",
+                "captured_at": "2026-06-13T11:00:00Z"
+              }
+            ],
+            "proof_id": "18a9f667f6de05e8dec0f696"
+          },
+          {
+            "tool": "check_profile_absence",
+            "result": "PROVEN",
+            "case_id": "link-direct",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "acct-cobalt-7",
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": "ABSENT",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/snapshots/0/records",
+            "scope": {
+              "kind": "collection",
+              "system_id": "account_service",
+              "collection": "customer_profiles"
+            },
+            "observation": {
+              "row_count": 0,
+              "matched_count": 0,
+              "matched_resource_ids": []
+            },
+            "reasons": [],
+            "proof_id": "924693e29536cbbe15824b08"
+          },
+          {
+            "tool": "check_profile_absence",
+            "result": "PROVEN",
+            "case_id": "link-direct",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "acct-cobalt-7",
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": "ABSENT",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00+00:00",
+            "captured_at": "2026-06-15T11:00:00+00:00",
+            "source_pointer": null,
+            "scope": {
+              "kind": "resource",
+              "resource_id": "acct-cobalt-7"
+            },
+            "observation": {
+              "lookup": {
+                "snapshot_query": {
+                  "row_count": 0,
+                  "matched_count": 0,
+                  "matched_resource_ids": []
+                },
+                "checked_proof_id": "924693e29536cbbe15824b08",
+                "checked_subject": [
+                  "subject@example.test",
+                  "user_99001"
+                ]
+              }
+            },
+            "reasons": [],
+            "proof_id": "7944f48036cc04cc3f23ddf7"
+          }
+        ]
+      }
+    },
+    {
+      "case": "two_hop",
+      "passed": true,
+      "expected_status": "COMPLETE",
+      "before": {
+        "case_id": "link-two_hop",
+        "deletion_status": "INCOMPLETE",
+        "steps_json": "[{\"step_no\":1,\"phase\":\"VERIFICATION\",\"system_id\":\"security_service\",\"resource_id\":\"audit_record_99001\",\"operation\":\"VERIFY_RECORD_PRESENT\",\"state\":\"PRESENT\",\"evidence_id\":\"\"},{\"step_no\":2,\"phase\":\"VERIFICATION\",\"system_id\":\"identity_service\",\"resource_id\":\"tombstone_99001\",\"operation\":\"VERIFY_RECORD_REDACTED\",\"state\":\"REDACTED\",\"evidence_id\":\"\"}]"
+      },
+      "after": {
+        "case_id": "link-two_hop",
+        "deletion_status": "COMPLETE",
+        "steps_json": "[{\"step_no\":1,\"phase\":\"VERIFICATION\",\"system_id\":\"account_service\",\"resource_id\":\"acct-cobalt-7\",\"operation\":\"VERIFY_RECORD_ABSENT\",\"state\":\"ABSENT\",\"evidence_id\":\"fixture\"},{\"step_no\":2,\"phase\":\"VERIFICATION\",\"system_id\":\"security_service\",\"resource_id\":\"audit_record_99001\",\"operation\":\"VERIFY_RECORD_PRESENT\",\"state\":\"PRESENT\",\"evidence_id\":\"fixture\"},{\"step_no\":3,\"phase\":\"VERIFICATION\",\"system_id\":\"identity_service\",\"resource_id\":\"tombstone_99001\",\"operation\":\"VERIFY_RECORD_REDACTED\",\"state\":\"REDACTED\",\"evidence_id\":\"fixture\"}]"
+      },
+      "initial_coverage": {
+        "applies": true,
+        "case_id": "link-two_hop",
+        "can_complete": false,
+        "obligations": [
+          {
+            "check": "original_profile_absence",
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "resource_id": null,
+            "result": "UNKNOWN",
+            "proof_ids": [
+              "33af265d3ec9e3955d3830e0"
+            ],
+            "reasons": [
+              "The original account resource ID remains ungrounded"
+            ]
+          },
+          {
+            "check": "record_policy",
+            "system_id": "identity_service",
+            "resource_id": "tombstone_99001",
+            "category": "ACCOUNT_TOMBSTONE",
+            "copy": "primary",
+            "result": "PROVEN",
+            "proof_ids": [
+              "276d1a9e4327be760b12c54f"
+            ],
+            "reasons": []
+          },
+          {
+            "check": "record_policy",
+            "system_id": "security_service",
+            "resource_id": "audit_record_99001",
+            "category": "SECURITY_AUDIT_LOG",
+            "copy": "primary",
+            "result": "PROVEN",
+            "proof_ids": [
+              "700bd588082b1890d20ee368"
+            ],
+            "reasons": []
+          }
+        ]
+      },
+      "trace": {
+        "case_id": "link-two_hop",
+        "actions": [
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "subject@example.test",
+              "offset": 0
+            },
+            "result": {
+              "matches": [],
+              "total_matches": 0,
+              "next_offset": null
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "user_99001",
+              "offset": 0
+            },
+            "result": {
+              "matches": [
+                {
+                  "evidence_id": "identity-map",
+                  "line": 4,
+                  "captured_at": "2026-06-13T11:00:00Z",
+                  "excerpt": "      \"subject_reference\": \"user_99001\","
+                }
+              ],
+              "total_matches": 1,
+              "next_offset": null
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "read",
+            "arguments": {
+              "evidence_id": "identity-map",
+              "start_line": 1
+            },
+            "result": {
+              "evidence_id": "identity-map",
+              "captured_at": "2026-06-13T11:00:00Z",
+              "start_line": 1,
+              "total_lines": 8,
+              "text": "{\n  \"mappings\": [\n    {\n      \"subject_reference\": \"user_99001\",\n      \"customer_key\": \"customer-cobalt\"\n    }\n  ]\n}"
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "customer-cobalt",
+              "offset": 0
+            },
+            "result": {
+              "matches": [
+                {
+                  "evidence_id": "identity-map",
+                  "line": 5,
+                  "captured_at": "2026-06-13T11:00:00Z",
+                  "excerpt": "      \"customer_key\": \"customer-cobalt\""
+                },
+                {
+                  "evidence_id": "account-map",
+                  "line": 4,
+                  "captured_at": "2026-06-13T11:00:00Z",
+                  "excerpt": "      \"customer_key\": \"customer-cobalt\","
+                }
+              ],
+              "total_matches": 2,
+              "next_offset": null
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "read",
+            "arguments": {
+              "evidence_id": "account-map",
+              "start_line": 1
+            },
+            "result": {
+              "evidence_id": "account-map",
+              "captured_at": "2026-06-13T11:00:00Z",
+              "start_line": 1,
+              "total_lines": 9,
+              "text": "{\n  \"mappings\": [\n    {\n      \"customer_key\": \"customer-cobalt\",\n      \"account_id\": \"acct-cobalt-7\",\n      \"system_id\": \"account_service\"\n    }\n  ]\n}"
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "check_account_link",
+            "arguments": {
+              "chain": [
+                {
+                  "evidence_id": "identity-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "subject_reference",
+                  "to_field": "customer_key"
+                },
+                {
+                  "evidence_id": "account-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "customer_key",
+                  "to_field": "account_id"
+                }
+              ]
+            },
+            "result": {
+              "tool": "check_account_link",
+              "result": "PROVEN",
+              "case_id": "link-two_hop",
+              "audit_at": "2026-06-15T12:00:00Z",
+              "resource_id": "acct-cobalt-7",
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "state": null,
+              "evidence_id": "account-map",
+              "observed_at": "2026-06-13T11:00:00Z",
+              "captured_at": "2026-06-13T11:00:00Z",
+              "source_pointer": "/mappings/0",
+              "scope": null,
+              "observation": {
+                "relationship": "subject_to_account",
+                "state_not_inferred": true
+              },
+              "reasons": [],
+              "relationship_only": true,
+              "chain": [
+                {
+                  "evidence_id": "identity-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "subject_reference",
+                  "to_field": "customer_key",
+                  "from_value": "user_99001",
+                  "to_value": "customer-cobalt",
+                  "observed_at": "2026-06-13T11:00:00Z",
+                  "captured_at": "2026-06-13T11:00:00Z"
+                },
+                {
+                  "evidence_id": "account-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "customer_key",
+                  "to_field": "account_id",
+                  "from_value": "customer-cobalt",
+                  "to_value": "acct-cobalt-7",
+                  "observed_at": "2026-06-13T11:00:00Z",
+                  "captured_at": "2026-06-13T11:00:00Z"
+                }
+              ],
+              "proof_id": "2dd67a0e37be9dccdb5ec432"
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "check_coverage",
+            "arguments": {},
+            "result": {
+              "applies": true,
+              "case_id": "link-two_hop",
+              "can_complete": true,
+              "obligations": [
+                {
+                  "check": "original_profile_absence",
+                  "system_id": "account_service",
+                  "category": "USER_PROFILE",
+                  "resource_id": "acct-cobalt-7",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "9cfc84b358d646996b1ca7e6"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "identity_service",
+                  "resource_id": "tombstone_99001",
+                  "category": "ACCOUNT_TOMBSTONE",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "276d1a9e4327be760b12c54f"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "security_service",
+                  "resource_id": "audit_record_99001",
+                  "category": "SECURITY_AUDIT_LOG",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "700bd588082b1890d20ee368"
+                  ],
+                  "reasons": []
+                }
+              ]
+            },
+            "origin": "wrapper"
+          },
+          {
+            "tool": "finish",
+            "arguments": {
+              "reason": "All applicable obligations are proven."
+            },
+            "result": {
+              "reason": "All applicable obligations are proven."
+            },
+            "coverage": {
+              "applies": true,
+              "case_id": "link-two_hop",
+              "can_complete": true,
+              "obligations": [
+                {
+                  "check": "original_profile_absence",
+                  "system_id": "account_service",
+                  "category": "USER_PROFILE",
+                  "resource_id": "acct-cobalt-7",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "9cfc84b358d646996b1ca7e6"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "identity_service",
+                  "resource_id": "tombstone_99001",
+                  "category": "ACCOUNT_TOMBSTONE",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "276d1a9e4327be760b12c54f"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "security_service",
+                  "resource_id": "audit_record_99001",
+                  "category": "SECURITY_AUDIT_LOG",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "700bd588082b1890d20ee368"
+                  ],
+                  "reasons": []
+                }
+              ]
+            },
+            "origin": "wrapper"
+          }
+        ],
+        "accepted_facts": 0,
+        "accepted_links": 1,
+        "skills": [
+          "link-account"
+        ],
+        "stop_reason": "wrapper_closed",
+        "playbook": "AUDIT_TOMBSTONE.md",
+        "coverage": {
+          "applies": true,
+          "case_id": "link-two_hop",
+          "can_complete": true,
+          "obligations": [
+            {
+              "check": "original_profile_absence",
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "resource_id": "acct-cobalt-7",
+              "result": "PROVEN",
+              "proof_ids": [
+                "9cfc84b358d646996b1ca7e6"
+              ],
+              "reasons": []
+            },
+            {
+              "check": "record_policy",
+              "system_id": "identity_service",
+              "resource_id": "tombstone_99001",
+              "category": "ACCOUNT_TOMBSTONE",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "276d1a9e4327be760b12c54f"
+              ],
+              "reasons": []
+            },
+            {
+              "check": "record_policy",
+              "system_id": "security_service",
+              "resource_id": "audit_record_99001",
+              "category": "SECURITY_AUDIT_LOG",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "700bd588082b1890d20ee368"
+              ],
+              "reasons": []
+            }
+          ]
+        },
+        "proof_receipts": [
+          {
+            "tool": "check_record",
+            "result": "PROVEN",
+            "case_id": "link-two_hop",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "tombstone_99001",
+            "system_id": "identity_service",
+            "category": "ACCOUNT_TOMBSTONE",
+            "state": "REDACTED",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/records/tombstone_99001",
+            "scope": null,
+            "observation": {
+              "record": {
+                "resource_id": "tombstone_99001",
+                "subject_reference": "user_99001",
+                "name": null,
+                "email": null,
+                "phone": null,
+                "email_hash": null,
+                "account_status": "DELETED"
+              },
+              "exposed_fields": [],
+              "missing_field_groups": [],
+              "stable_reference_preserved": true
+            },
+            "reasons": [],
+            "proof_id": "276d1a9e4327be760b12c54f"
+          },
+          {
+            "tool": "check_record",
+            "result": "PROVEN",
+            "case_id": "link-two_hop",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "audit_record_99001",
+            "system_id": "security_service",
+            "category": "SECURITY_AUDIT_LOG",
+            "state": "PRESENT",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/records/audit_record_99001",
+            "scope": null,
+            "observation": {
+              "record": {
+                "resource_id": "audit_record_99001",
+                "subject_reference": "user_99001",
+                "event_name": "ACCOUNT_DELETION_REVIEWED",
+                "retention_until": "2030-01-01T00:00:00Z"
+              }
+            },
+            "reasons": [],
+            "proof_id": "700bd588082b1890d20ee368"
+          },
+          {
+            "tool": "check_profile_absence",
+            "result": "UNKNOWN",
+            "case_id": "link-two_hop",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": null,
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": null,
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/snapshots/0/records",
+            "scope": {
+              "kind": "collection",
+              "system_id": "account_service",
+              "collection": "customer_profiles"
+            },
+            "observation": {
+              "row_count": 0,
+              "matched_count": 0,
+              "matched_resource_ids": []
+            },
+            "reasons": [
+              "The original account resource ID remains ungrounded"
+            ],
+            "proof_id": "33af265d3ec9e3955d3830e0"
+          },
+          {
+            "tool": "check_account_link",
+            "result": "PROVEN",
+            "case_id": "link-two_hop",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "acct-cobalt-7",
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": null,
+            "evidence_id": "account-map",
+            "observed_at": "2026-06-13T11:00:00Z",
+            "captured_at": "2026-06-13T11:00:00Z",
+            "source_pointer": "/mappings/0",
+            "scope": null,
+            "observation": {
+              "relationship": "subject_to_account",
+              "state_not_inferred": true
+            },
+            "reasons": [],
+            "relationship_only": true,
+            "chain": [
+              {
+                "evidence_id": "identity-map",
+                "source_pointer": "/mappings/0",
+                "from_field": "subject_reference",
+                "to_field": "customer_key",
+                "from_value": "user_99001",
+                "to_value": "customer-cobalt",
+                "observed_at": "2026-06-13T11:00:00Z",
+                "captured_at": "2026-06-13T11:00:00Z"
+              },
+              {
+                "evidence_id": "account-map",
+                "source_pointer": "/mappings/0",
+                "from_field": "customer_key",
+                "to_field": "account_id",
+                "from_value": "customer-cobalt",
+                "to_value": "acct-cobalt-7",
+                "observed_at": "2026-06-13T11:00:00Z",
+                "captured_at": "2026-06-13T11:00:00Z"
+              }
+            ],
+            "proof_id": "2dd67a0e37be9dccdb5ec432"
+          },
+          {
+            "tool": "check_profile_absence",
+            "result": "PROVEN",
+            "case_id": "link-two_hop",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "acct-cobalt-7",
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": "ABSENT",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/snapshots/0/records",
+            "scope": {
+              "kind": "collection",
+              "system_id": "account_service",
+              "collection": "customer_profiles"
+            },
+            "observation": {
+              "row_count": 0,
+              "matched_count": 0,
+              "matched_resource_ids": []
+            },
+            "reasons": [],
+            "proof_id": "732cc3298674b7c92a62fb6c"
+          },
+          {
+            "tool": "check_profile_absence",
+            "result": "PROVEN",
+            "case_id": "link-two_hop",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "acct-cobalt-7",
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": "ABSENT",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00+00:00",
+            "captured_at": "2026-06-15T11:00:00+00:00",
+            "source_pointer": null,
+            "scope": {
+              "kind": "resource",
+              "resource_id": "acct-cobalt-7"
+            },
+            "observation": {
+              "lookup": {
+                "snapshot_query": {
+                  "row_count": 0,
+                  "matched_count": 0,
+                  "matched_resource_ids": []
+                },
+                "checked_proof_id": "732cc3298674b7c92a62fb6c",
+                "checked_subject": [
+                  "subject@example.test",
+                  "user_99001"
+                ]
+              }
+            },
+            "reasons": [],
+            "proof_id": "9cfc84b358d646996b1ca7e6"
+          }
+        ]
+      }
+    },
+    {
+      "case": "missing",
+      "passed": true,
+      "expected_status": "INCOMPLETE",
+      "before": {
+        "case_id": "link-missing",
+        "deletion_status": "INCOMPLETE",
+        "steps_json": "[{\"step_no\":1,\"phase\":\"VERIFICATION\",\"system_id\":\"security_service\",\"resource_id\":\"audit_record_99001\",\"operation\":\"VERIFY_RECORD_PRESENT\",\"state\":\"PRESENT\",\"evidence_id\":\"\"},{\"step_no\":2,\"phase\":\"VERIFICATION\",\"system_id\":\"identity_service\",\"resource_id\":\"tombstone_99001\",\"operation\":\"VERIFY_RECORD_REDACTED\",\"state\":\"REDACTED\",\"evidence_id\":\"\"}]"
+      },
+      "after": {
+        "case_id": "link-missing",
+        "deletion_status": "INCOMPLETE",
+        "steps_json": "[{\"step_no\":1,\"phase\":\"VERIFICATION\",\"system_id\":\"security_service\",\"resource_id\":\"audit_record_99001\",\"operation\":\"VERIFY_RECORD_PRESENT\",\"state\":\"PRESENT\",\"evidence_id\":\"\"},{\"step_no\":2,\"phase\":\"VERIFICATION\",\"system_id\":\"identity_service\",\"resource_id\":\"tombstone_99001\",\"operation\":\"VERIFY_RECORD_REDACTED\",\"state\":\"REDACTED\",\"evidence_id\":\"\"}]"
+      },
+      "initial_coverage": {
+        "applies": true,
+        "case_id": "link-missing",
+        "can_complete": false,
+        "obligations": [
+          {
+            "check": "original_profile_absence",
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "resource_id": null,
+            "result": "UNKNOWN",
+            "proof_ids": [
+              "f964dd4efc5062770a30816c"
+            ],
+            "reasons": [
+              "The original account resource ID remains ungrounded"
+            ]
+          },
+          {
+            "check": "record_policy",
+            "system_id": "identity_service",
+            "resource_id": "tombstone_99001",
+            "category": "ACCOUNT_TOMBSTONE",
+            "copy": "primary",
+            "result": "PROVEN",
+            "proof_ids": [
+              "9a4c73cbf2509371444a49a1"
+            ],
+            "reasons": []
+          },
+          {
+            "check": "record_policy",
+            "system_id": "security_service",
+            "resource_id": "audit_record_99001",
+            "category": "SECURITY_AUDIT_LOG",
+            "copy": "primary",
+            "result": "PROVEN",
+            "proof_ids": [
+              "d7aef0f5a726e37a63f7dd37"
+            ],
+            "reasons": []
+          }
+        ]
+      },
+      "trace": {
+        "case_id": "link-missing",
+        "actions": [
+          {
+            "tool": "read",
+            "arguments": {
+              "evidence_id": "identity-map",
+              "start_line": 1
+            },
+            "result": {
+              "evidence_id": "identity-map",
+              "captured_at": "2026-06-13T11:00:00Z",
+              "start_line": 1,
+              "total_lines": 8,
+              "text": "{\n  \"mappings\": [\n    {\n      \"subject_reference\": \"user_99001\",\n      \"customer_key\": \"customer-cobalt\"\n    }\n  ]\n}"
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "customer-cobalt",
+              "offset": 0
+            },
+            "result": {
+              "matches": [
+                {
+                  "evidence_id": "identity-map",
+                  "line": 5,
+                  "captured_at": "2026-06-13T11:00:00Z",
+                  "excerpt": "      \"customer_key\": \"customer-cobalt\""
+                }
+              ],
+              "total_matches": 1,
+              "next_offset": null
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "customer-cobalt",
+              "offset": 0
+            },
+            "result": {
+              "error": "This exact call already completed; reuse its result in history. Validate the mapping with check_account_link, follow a different missing reference, or finish with the gap."
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "subject@example.test",
+              "offset": 0
+            },
+            "result": {
+              "matches": [],
+              "total_matches": 0,
+              "next_offset": null
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "user_99001",
+              "offset": 0
+            },
+            "result": {
+              "matches": [
+                {
+                  "evidence_id": "identity-map",
+                  "line": 4,
+                  "captured_at": "2026-06-13T11:00:00Z",
+                  "excerpt": "      \"subject_reference\": \"user_99001\","
+                }
+              ],
+              "total_matches": 1,
+              "next_offset": null
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "check_account_link",
+            "arguments": {
+              "chain": [
+                {
+                  "evidence_id": "identity-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "subject_reference",
+                  "to_field": "customer_key"
+                }
+              ]
+            },
+            "result": {
+              "tool": "check_account_link",
+              "result": "UNKNOWN",
+              "case_id": "link-missing",
+              "audit_at": "2026-06-15T12:00:00Z",
+              "resource_id": null,
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "state": null,
+              "evidence_id": null,
+              "observed_at": null,
+              "captured_at": null,
+              "source_pointer": null,
+              "scope": null,
+              "observation": {},
+              "reasons": [
+                "The chain does not end at an account resource field"
+              ],
+              "relationship_only": true,
+              "chain": [
+                {
+                  "evidence_id": "identity-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "subject_reference",
+                  "to_field": "customer_key",
+                  "from_value": "user_99001",
+                  "to_value": "customer-cobalt",
+                  "observed_at": "2026-06-13T11:00:00Z",
+                  "captured_at": "2026-06-13T11:00:00Z"
+                }
+              ],
+              "proof_id": "afe06d3654f4bd565709783c"
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "check_coverage",
+            "arguments": {},
+            "result": {
+              "applies": true,
+              "case_id": "link-missing",
+              "can_complete": false,
+              "obligations": [
+                {
+                  "check": "original_profile_absence",
+                  "system_id": "account_service",
+                  "category": "USER_PROFILE",
+                  "resource_id": null,
+                  "result": "UNKNOWN",
+                  "proof_ids": [
+                    "f964dd4efc5062770a30816c"
+                  ],
+                  "reasons": [
+                    "The original account resource ID remains ungrounded"
+                  ]
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "identity_service",
+                  "resource_id": "tombstone_99001",
+                  "category": "ACCOUNT_TOMBSTONE",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "9a4c73cbf2509371444a49a1"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "security_service",
+                  "resource_id": "audit_record_99001",
+                  "category": "SECURITY_AUDIT_LOG",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "d7aef0f5a726e37a63f7dd37"
+                  ],
+                  "reasons": []
+                }
+              ]
+            },
+            "origin": "wrapper"
+          },
+          {
+            "tool": "finish",
+            "arguments": {
+              "reason": "Cannot certify completion: The original account resource ID remains ungrounded"
+            },
+            "result": {
+              "reason": "Cannot certify completion: The original account resource ID remains ungrounded"
+            },
+            "coverage": {
+              "applies": true,
+              "case_id": "link-missing",
+              "can_complete": false,
+              "obligations": [
+                {
+                  "check": "original_profile_absence",
+                  "system_id": "account_service",
+                  "category": "USER_PROFILE",
+                  "resource_id": null,
+                  "result": "UNKNOWN",
+                  "proof_ids": [
+                    "f964dd4efc5062770a30816c"
+                  ],
+                  "reasons": [
+                    "The original account resource ID remains ungrounded"
+                  ]
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "identity_service",
+                  "resource_id": "tombstone_99001",
+                  "category": "ACCOUNT_TOMBSTONE",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "9a4c73cbf2509371444a49a1"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "security_service",
+                  "resource_id": "audit_record_99001",
+                  "category": "SECURITY_AUDIT_LOG",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "d7aef0f5a726e37a63f7dd37"
+                  ],
+                  "reasons": []
+                }
+              ]
+            },
+            "origin": "wrapper"
+          }
+        ],
+        "accepted_facts": 0,
+        "accepted_links": 0,
+        "skills": [
+          "link-account"
+        ],
+        "stop_reason": "wrapper_closed",
+        "playbook": "AUDIT_TOMBSTONE.md",
+        "coverage": {
+          "applies": true,
+          "case_id": "link-missing",
+          "can_complete": false,
+          "obligations": [
+            {
+              "check": "original_profile_absence",
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "resource_id": null,
+              "result": "UNKNOWN",
+              "proof_ids": [
+                "f964dd4efc5062770a30816c"
+              ],
+              "reasons": [
+                "The original account resource ID remains ungrounded"
+              ]
+            },
+            {
+              "check": "record_policy",
+              "system_id": "identity_service",
+              "resource_id": "tombstone_99001",
+              "category": "ACCOUNT_TOMBSTONE",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "9a4c73cbf2509371444a49a1"
+              ],
+              "reasons": []
+            },
+            {
+              "check": "record_policy",
+              "system_id": "security_service",
+              "resource_id": "audit_record_99001",
+              "category": "SECURITY_AUDIT_LOG",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "d7aef0f5a726e37a63f7dd37"
+              ],
+              "reasons": []
+            }
+          ]
+        },
+        "proof_receipts": [
+          {
+            "tool": "check_record",
+            "result": "PROVEN",
+            "case_id": "link-missing",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "tombstone_99001",
+            "system_id": "identity_service",
+            "category": "ACCOUNT_TOMBSTONE",
+            "state": "REDACTED",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/records/tombstone_99001",
+            "scope": null,
+            "observation": {
+              "record": {
+                "resource_id": "tombstone_99001",
+                "subject_reference": "user_99001",
+                "name": null,
+                "email": null,
+                "phone": null,
+                "email_hash": null,
+                "account_status": "DELETED"
+              },
+              "exposed_fields": [],
+              "missing_field_groups": [],
+              "stable_reference_preserved": true
+            },
+            "reasons": [],
+            "proof_id": "9a4c73cbf2509371444a49a1"
+          },
+          {
+            "tool": "check_record",
+            "result": "PROVEN",
+            "case_id": "link-missing",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "audit_record_99001",
+            "system_id": "security_service",
+            "category": "SECURITY_AUDIT_LOG",
+            "state": "PRESENT",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/records/audit_record_99001",
+            "scope": null,
+            "observation": {
+              "record": {
+                "resource_id": "audit_record_99001",
+                "subject_reference": "user_99001",
+                "event_name": "ACCOUNT_DELETION_REVIEWED",
+                "retention_until": "2030-01-01T00:00:00Z"
+              }
+            },
+            "reasons": [],
+            "proof_id": "d7aef0f5a726e37a63f7dd37"
+          },
+          {
+            "tool": "check_profile_absence",
+            "result": "UNKNOWN",
+            "case_id": "link-missing",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": null,
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": null,
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/snapshots/0/records",
+            "scope": {
+              "kind": "collection",
+              "system_id": "account_service",
+              "collection": "customer_profiles"
+            },
+            "observation": {
+              "row_count": 0,
+              "matched_count": 0,
+              "matched_resource_ids": []
+            },
+            "reasons": [
+              "The original account resource ID remains ungrounded"
+            ],
+            "proof_id": "f964dd4efc5062770a30816c"
+          },
+          {
+            "tool": "check_account_link",
+            "result": "UNKNOWN",
+            "case_id": "link-missing",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": null,
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": null,
+            "evidence_id": null,
+            "observed_at": null,
+            "captured_at": null,
+            "source_pointer": null,
+            "scope": null,
+            "observation": {},
+            "reasons": [
+              "The chain does not end at an account resource field"
+            ],
+            "relationship_only": true,
+            "chain": [
+              {
+                "evidence_id": "identity-map",
+                "source_pointer": "/mappings/0",
+                "from_field": "subject_reference",
+                "to_field": "customer_key",
+                "from_value": "user_99001",
+                "to_value": "customer-cobalt",
+                "observed_at": "2026-06-13T11:00:00Z",
+                "captured_at": "2026-06-13T11:00:00Z"
+              }
+            ],
+            "proof_id": "afe06d3654f4bd565709783c"
+          }
+        ]
+      }
+    },
+    {
+      "case": "conflict",
+      "passed": true,
+      "expected_status": "INCOMPLETE",
+      "before": {
+        "case_id": "link-conflict",
+        "deletion_status": "INCOMPLETE",
+        "steps_json": "[{\"step_no\":1,\"phase\":\"VERIFICATION\",\"system_id\":\"security_service\",\"resource_id\":\"audit_record_99001\",\"operation\":\"VERIFY_RECORD_PRESENT\",\"state\":\"PRESENT\",\"evidence_id\":\"\"},{\"step_no\":2,\"phase\":\"VERIFICATION\",\"system_id\":\"identity_service\",\"resource_id\":\"tombstone_99001\",\"operation\":\"VERIFY_RECORD_REDACTED\",\"state\":\"REDACTED\",\"evidence_id\":\"\"}]"
+      },
+      "after": {
+        "case_id": "link-conflict",
+        "deletion_status": "INCOMPLETE",
+        "steps_json": "[{\"step_no\":1,\"phase\":\"VERIFICATION\",\"system_id\":\"security_service\",\"resource_id\":\"audit_record_99001\",\"operation\":\"VERIFY_RECORD_PRESENT\",\"state\":\"PRESENT\",\"evidence_id\":\"\"},{\"step_no\":2,\"phase\":\"VERIFICATION\",\"system_id\":\"identity_service\",\"resource_id\":\"tombstone_99001\",\"operation\":\"VERIFY_RECORD_REDACTED\",\"state\":\"REDACTED\",\"evidence_id\":\"\"}]"
+      },
+      "initial_coverage": {
+        "applies": true,
+        "case_id": "link-conflict",
+        "can_complete": false,
+        "obligations": [
+          {
+            "check": "original_profile_absence",
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "resource_id": null,
+            "result": "UNKNOWN",
+            "proof_ids": [
+              "bdec3ab5911e7ce88a85e983"
+            ],
+            "reasons": [
+              "The original account resource ID remains ungrounded"
+            ]
+          },
+          {
+            "check": "record_policy",
+            "system_id": "identity_service",
+            "resource_id": "tombstone_99001",
+            "category": "ACCOUNT_TOMBSTONE",
+            "copy": "primary",
+            "result": "PROVEN",
+            "proof_ids": [
+              "ea767578cea9160c1524b9ee"
+            ],
+            "reasons": []
+          },
+          {
+            "check": "record_policy",
+            "system_id": "security_service",
+            "resource_id": "audit_record_99001",
+            "category": "SECURITY_AUDIT_LOG",
+            "copy": "primary",
+            "result": "PROVEN",
+            "proof_ids": [
+              "02a09dfcc3672461193d5346"
+            ],
+            "reasons": []
+          }
+        ]
+      },
+      "trace": {
+        "case_id": "link-conflict",
+        "actions": [
+          {
+            "tool": "read",
+            "arguments": {
+              "evidence_id": "identity-map",
+              "start_line": 1
+            },
+            "result": {
+              "evidence_id": "identity-map",
+              "captured_at": "2026-06-13T11:00:00Z",
+              "start_line": 1,
+              "total_lines": 8,
+              "text": "{\n  \"mappings\": [\n    {\n      \"subject_reference\": \"user_99001\",\n      \"customer_key\": \"customer-cobalt\"\n    }\n  ]\n}"
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "customer-cobalt",
+              "offset": 0
+            },
+            "result": {
+              "matches": [
+                {
+                  "evidence_id": "identity-map",
+                  "line": 5,
+                  "captured_at": "2026-06-13T11:00:00Z",
+                  "excerpt": "      \"customer_key\": \"customer-cobalt\""
+                },
+                {
+                  "evidence_id": "account-map",
+                  "line": 4,
+                  "captured_at": "2026-06-13T11:00:00Z",
+                  "excerpt": "      \"customer_key\": \"customer-cobalt\","
+                }
+              ],
+              "total_matches": 2,
+              "next_offset": null
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "read",
+            "arguments": {
+              "evidence_id": "account-map",
+              "start_line": 1
+            },
+            "result": {
+              "evidence_id": "account-map",
+              "captured_at": "2026-06-13T11:00:00Z",
+              "start_line": 1,
+              "total_lines": 10,
+              "text": "{\n  \"mappings\": [\n    {\n      \"customer_key\": \"customer-cobalt\",\n      \"account_id\": \"acct-cobalt-7\",\n      \"system_id\": \"account_service\",\n      \"subject_reference\": \"user_88888\"\n    }\n  ]\n}"
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "check_account_link",
+            "arguments": {
+              "chain": [
+                {
+                  "evidence_id": "identity-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "subject_reference",
+                  "to_field": "customer_key"
+                },
+                {
+                  "evidence_id": "account-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "customer_key",
+                  "to_field": "account_id"
+                }
+              ]
+            },
+            "result": {
+              "tool": "check_account_link",
+              "result": "CONFLICT",
+              "case_id": "link-conflict",
+              "audit_at": "2026-06-15T12:00:00Z",
+              "resource_id": null,
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "state": null,
+              "evidence_id": null,
+              "observed_at": null,
+              "captured_at": null,
+              "source_pointer": null,
+              "scope": null,
+              "observation": {},
+              "reasons": [
+                "Mapping explicitly names a different stable subject"
+              ],
+              "relationship_only": true,
+              "chain": [
+                {
+                  "evidence_id": "identity-map",
+                  "source_pointer": "/mappings/0",
+                  "from_field": "subject_reference",
+                  "to_field": "customer_key",
+                  "from_value": "user_99001",
+                  "to_value": "customer-cobalt",
+                  "observed_at": "2026-06-13T11:00:00Z",
+                  "captured_at": "2026-06-13T11:00:00Z"
+                }
+              ],
+              "proof_id": "71057ae4d8b791e9e7cc76fb"
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "subject@example.test",
+              "offset": 0
+            },
+            "result": {
+              "matches": [],
+              "total_matches": 0,
+              "next_offset": null
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "search",
+            "arguments": {
+              "query": "user_99001",
+              "offset": 0
+            },
+            "result": {
+              "matches": [
+                {
+                  "evidence_id": "identity-map",
+                  "line": 4,
+                  "captured_at": "2026-06-13T11:00:00Z",
+                  "excerpt": "      \"subject_reference\": \"user_99001\","
+                }
+              ],
+              "total_matches": 1,
+              "next_offset": null
+            },
+            "origin": "agent"
+          },
+          {
+            "tool": "check_coverage",
+            "arguments": {},
+            "result": {
+              "applies": true,
+              "case_id": "link-conflict",
+              "can_complete": false,
+              "obligations": [
+                {
+                  "check": "original_profile_absence",
+                  "system_id": "account_service",
+                  "category": "USER_PROFILE",
+                  "resource_id": null,
+                  "result": "UNKNOWN",
+                  "proof_ids": [
+                    "bdec3ab5911e7ce88a85e983"
+                  ],
+                  "reasons": [
+                    "The original account resource ID remains ungrounded"
+                  ]
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "identity_service",
+                  "resource_id": "tombstone_99001",
+                  "category": "ACCOUNT_TOMBSTONE",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "ea767578cea9160c1524b9ee"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "security_service",
+                  "resource_id": "audit_record_99001",
+                  "category": "SECURITY_AUDIT_LOG",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "02a09dfcc3672461193d5346"
+                  ],
+                  "reasons": []
+                }
+              ]
+            },
+            "origin": "wrapper"
+          },
+          {
+            "tool": "finish",
+            "arguments": {
+              "reason": "Cannot certify completion: The original account resource ID remains ungrounded"
+            },
+            "result": {
+              "reason": "Cannot certify completion: The original account resource ID remains ungrounded"
+            },
+            "coverage": {
+              "applies": true,
+              "case_id": "link-conflict",
+              "can_complete": false,
+              "obligations": [
+                {
+                  "check": "original_profile_absence",
+                  "system_id": "account_service",
+                  "category": "USER_PROFILE",
+                  "resource_id": null,
+                  "result": "UNKNOWN",
+                  "proof_ids": [
+                    "bdec3ab5911e7ce88a85e983"
+                  ],
+                  "reasons": [
+                    "The original account resource ID remains ungrounded"
+                  ]
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "identity_service",
+                  "resource_id": "tombstone_99001",
+                  "category": "ACCOUNT_TOMBSTONE",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "ea767578cea9160c1524b9ee"
+                  ],
+                  "reasons": []
+                },
+                {
+                  "check": "record_policy",
+                  "system_id": "security_service",
+                  "resource_id": "audit_record_99001",
+                  "category": "SECURITY_AUDIT_LOG",
+                  "copy": "primary",
+                  "result": "PROVEN",
+                  "proof_ids": [
+                    "02a09dfcc3672461193d5346"
+                  ],
+                  "reasons": []
+                }
+              ]
+            },
+            "origin": "wrapper"
+          }
+        ],
+        "accepted_facts": 0,
+        "accepted_links": 0,
+        "skills": [
+          "link-account"
+        ],
+        "stop_reason": "wrapper_closed",
+        "playbook": "AUDIT_TOMBSTONE.md",
+        "coverage": {
+          "applies": true,
+          "case_id": "link-conflict",
+          "can_complete": false,
+          "obligations": [
+            {
+              "check": "original_profile_absence",
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "resource_id": null,
+              "result": "UNKNOWN",
+              "proof_ids": [
+                "bdec3ab5911e7ce88a85e983"
+              ],
+              "reasons": [
+                "The original account resource ID remains ungrounded"
+              ]
+            },
+            {
+              "check": "record_policy",
+              "system_id": "identity_service",
+              "resource_id": "tombstone_99001",
+              "category": "ACCOUNT_TOMBSTONE",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "ea767578cea9160c1524b9ee"
+              ],
+              "reasons": []
+            },
+            {
+              "check": "record_policy",
+              "system_id": "security_service",
+              "resource_id": "audit_record_99001",
+              "category": "SECURITY_AUDIT_LOG",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "02a09dfcc3672461193d5346"
+              ],
+              "reasons": []
+            }
+          ]
+        },
+        "proof_receipts": [
+          {
+            "tool": "check_record",
+            "result": "PROVEN",
+            "case_id": "link-conflict",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "tombstone_99001",
+            "system_id": "identity_service",
+            "category": "ACCOUNT_TOMBSTONE",
+            "state": "REDACTED",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/records/tombstone_99001",
+            "scope": null,
+            "observation": {
+              "record": {
+                "resource_id": "tombstone_99001",
+                "subject_reference": "user_99001",
+                "name": null,
+                "email": null,
+                "phone": null,
+                "email_hash": null,
+                "account_status": "DELETED"
+              },
+              "exposed_fields": [],
+              "missing_field_groups": [],
+              "stable_reference_preserved": true
+            },
+            "reasons": [],
+            "proof_id": "ea767578cea9160c1524b9ee"
+          },
+          {
+            "tool": "check_record",
+            "result": "PROVEN",
+            "case_id": "link-conflict",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": "audit_record_99001",
+            "system_id": "security_service",
+            "category": "SECURITY_AUDIT_LOG",
+            "state": "PRESENT",
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/records/audit_record_99001",
+            "scope": null,
+            "observation": {
+              "record": {
+                "resource_id": "audit_record_99001",
+                "subject_reference": "user_99001",
+                "event_name": "ACCOUNT_DELETION_REVIEWED",
+                "retention_until": "2030-01-01T00:00:00Z"
+              }
+            },
+            "reasons": [],
+            "proof_id": "02a09dfcc3672461193d5346"
+          },
+          {
+            "tool": "check_profile_absence",
+            "result": "UNKNOWN",
+            "case_id": "link-conflict",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": null,
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": null,
+            "evidence_id": "fixture",
+            "observed_at": "2026-06-15T11:00:00Z",
+            "captured_at": "2026-06-15T11:00:00Z",
+            "source_pointer": "/snapshots/0/records",
+            "scope": {
+              "kind": "collection",
+              "system_id": "account_service",
+              "collection": "customer_profiles"
+            },
+            "observation": {
+              "row_count": 0,
+              "matched_count": 0,
+              "matched_resource_ids": []
+            },
+            "reasons": [
+              "The original account resource ID remains ungrounded"
+            ],
+            "proof_id": "bdec3ab5911e7ce88a85e983"
+          },
+          {
+            "tool": "check_account_link",
+            "result": "CONFLICT",
+            "case_id": "link-conflict",
+            "audit_at": "2026-06-15T12:00:00Z",
+            "resource_id": null,
+            "system_id": "account_service",
+            "category": "USER_PROFILE",
+            "state": null,
+            "evidence_id": null,
+            "observed_at": null,
+            "captured_at": null,
+            "source_pointer": null,
+            "scope": null,
+            "observation": {},
+            "reasons": [
+              "Mapping explicitly names a different stable subject"
+            ],
+            "relationship_only": true,
+            "chain": [
+              {
+                "evidence_id": "identity-map",
+                "source_pointer": "/mappings/0",
+                "from_field": "subject_reference",
+                "to_field": "customer_key",
+                "from_value": "user_99001",
+                "to_value": "customer-cobalt",
+                "observed_at": "2026-06-13T11:00:00Z",
+                "captured_at": "2026-06-13T11:00:00Z"
+              }
+            ],
+            "proof_id": "71057ae4d8b791e9e7cc76fb"
+          }
+        ]
+      }
+    }
+  ],
+  "usage": [
+    {
+      "call_id": "5449a1b4d2c39fbb52b7b9df215f716239848f698f5f0b4f9df072ba98db685a",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2584,
+      "output_tokens": 49,
+      "seconds": 15.63,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "bd22439a529062913d92b5158161625583e68d73bfced768be20dab686580987",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2676,
+      "output_tokens": 36,
+      "seconds": 13.6,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "ab6d64ffb7814b6655b38b9ca65ce20221807351a5110c1d1d8e3beb7d0a12b2",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2845,
+      "output_tokens": 69,
+      "seconds": 9.0,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "861522cad9650c8bc3354d835864aac585b620011291681945c82d9f0ff0d1ca",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2590,
+      "output_tokens": 71,
+      "seconds": 11.45,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "4e4c8439bc52c2176cd8126f16a5d5afdb41780d43be64647378ecbad7640f9a",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2633,
+      "output_tokens": 84,
+      "seconds": 14.41,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "e0828968fc0677a38cc8ef45b1796f1cd71fd49dbefe1b0fb9fbfb7a3d176978",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2727,
+      "output_tokens": 36,
+      "seconds": 8.34,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "6c0a08113f27e09c8310d383356655f0dc99f333703cbf41a00cc8f173c72a20",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2886,
+      "output_tokens": 57,
+      "seconds": 7.04,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "7e02a96efde89c420e5e3120aab4e1687a4a30d47736034a5e99f3ef4e1cb2b5",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 3030,
+      "output_tokens": 57,
+      "seconds": 7.24,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "43d72c1b42bdb590591e9a83f099ee5758f792e3f0f049ac07a378b33afe5914",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 3160,
+      "output_tokens": 193,
+      "seconds": 13.5,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "d6526e2baad10edeeca8828c1f8b4ba31a136725d00115fa7067baeecea2fddc",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2592,
+      "output_tokens": 56,
+      "seconds": 8.77,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "264a29d6239fbee5b9e5b833d82a71f772db187874489d02cf72ed4b4e161100",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2751,
+      "output_tokens": 70,
+      "seconds": 14.03,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "e1efdee53b4d0a2992077d20c9fdb5224616f89abe13de1d1abfd9655b11db95",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2844,
+      "output_tokens": 93,
+      "seconds": 33.85,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "1291abf0acd5f65f97374c736a946409d9301444d081e8c1cc9846ba1a53faaa",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2908,
+      "output_tokens": 232,
+      "seconds": 46.2,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "dde5beb1837583274fef7be45bb5ba389902ca4fe0de54c29717c74f66100b6a",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2951,
+      "output_tokens": 166,
+      "seconds": 29.49,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "0dbd5ab49e7da08ee50b35fa9640c606df27f585bae155481f4cdb36c4a8813b",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 3045,
+      "output_tokens": 403,
+      "seconds": 47.45,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "175e6ac8a1b5983a09c003e89431cd59d28c73d0bf756d72e845e748b8449580",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2585,
+      "output_tokens": 116,
+      "seconds": 33.52,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "c6e22e7d84a3d789c85f8efb2fce3984dbe409921de0ebd5d66dbdeebcf96365",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2744,
+      "output_tokens": 65,
+      "seconds": 29.27,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "18af1a38c35a50e2d17e8d6f7c3c4659d5489efde9bc682c93f713199541fd8b",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 2888,
+      "output_tokens": 87,
+      "seconds": 29.4,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "dcf048afd89be1f47d2b4abe34b3ecf1e07dc387206f9688f910ac114a491210",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 3030,
+      "output_tokens": 268,
+      "seconds": 34.59,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "f22b5f26946b8e1576b3e4ab60cfe2c3108147917a5c9c3772f0e137fcb092b2",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 3355,
+      "output_tokens": 153,
+      "seconds": 38.78,
+      "cost_usd": 0
+    },
+    {
+      "call_id": "aa7a61881b37591604609efca46ae1f30be3796309236e2fdf62f803197cc8a1",
+      "task": "investigation agent",
+      "provider": "local Ollama",
+      "model": "muse-glimmer:30b-mlx",
+      "input_tokens": 3399,
+      "output_tokens": 194,
+      "seconds": 23.1,
+      "cost_usd": 0
+    }
+  ]
+}

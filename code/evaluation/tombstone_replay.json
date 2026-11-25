@@ -1,0 +1,436 @@
+{
+  "request": {
+    "case_id": "case_31",
+    "email": "a.eze08@gmail.com",
+    "requested_at": "2026-09-04T12:00:00Z",
+    "reported_status": "COMPLETE",
+    "reported_at": "2026-09-06T12:00:00Z",
+    "audit_at": "2026-09-15T12:00:00Z",
+    "request_text": "I no longer need this account. Please remove my name and contact details, but keeping an internal deleted-account reference is fine if other required records still depend on it."
+  },
+  "before": {
+    "case_id": "case_31",
+    "deletion_status": "INCOMPLETE",
+    "steps_json": "[{\"step_no\":1,\"phase\":\"VERIFICATION\",\"system_id\":\"security_service\",\"resource_id\":\"audit_record_6909\",\"operation\":\"VERIFY_RECORD_PRESENT\",\"state\":\"PRESENT\",\"evidence_id\":\"\"},{\"step_no\":2,\"phase\":\"VERIFICATION\",\"system_id\":\"identity_service\",\"resource_id\":\"tombstone_440\",\"operation\":\"VERIFY_RECORD_REDACTED\",\"state\":\"REDACTED\",\"evidence_id\":\"\"}]"
+  },
+  "answer": {
+    "case_id": "case_31",
+    "deletion_status": "INCOMPLETE",
+    "steps_json": "[{\"step_no\":1,\"phase\":\"VERIFICATION\",\"system_id\":\"security_service\",\"resource_id\":\"audit_record_6909\",\"operation\":\"VERIFY_RECORD_PRESENT\",\"state\":\"PRESENT\",\"evidence_id\":\"\"},{\"step_no\":2,\"phase\":\"VERIFICATION\",\"system_id\":\"identity_service\",\"resource_id\":\"tombstone_440\",\"operation\":\"VERIFY_RECORD_REDACTED\",\"state\":\"REDACTED\",\"evidence_id\":\"\"}]"
+  },
+  "coverage": {
+    "applies": true,
+    "case_id": "case_31",
+    "can_complete": false,
+    "obligations": [
+      {
+        "check": "original_profile_absence",
+        "system_id": "account_service",
+        "category": "USER_PROFILE",
+        "resource_id": null,
+        "result": "UNKNOWN",
+        "proof_ids": [
+          "f9c185d7ac8eead061000c5e"
+        ],
+        "reasons": [
+          "Capture does not explicitly declare complete coverage and its scope",
+          "The original account resource ID remains ungrounded"
+        ]
+      },
+      {
+        "check": "record_policy",
+        "system_id": "identity_service",
+        "resource_id": "tombstone_440",
+        "category": "ACCOUNT_TOMBSTONE",
+        "copy": "primary",
+        "result": "PROVEN",
+        "proof_ids": [
+          "35bd34a2ce694a6e1eb5efba"
+        ],
+        "reasons": []
+      },
+      {
+        "check": "record_policy",
+        "system_id": "security_service",
+        "resource_id": "audit_record_6909",
+        "category": "SECURITY_AUDIT_LOG",
+        "copy": "primary",
+        "result": "PROVEN",
+        "proof_ids": [
+          "0b9449269716c99ab12208b8"
+        ],
+        "reasons": []
+      }
+    ]
+  },
+  "trace": {
+    "case_id": "case_31",
+    "actions": [
+      {
+        "tool": "search",
+        "arguments": {
+          "query": "user_541",
+          "offset": 0
+        },
+        "result": {
+          "matches": [
+            {
+              "evidence_id": "evidence_51",
+              "line": 18,
+              "captured_at": "2026-09-15T12:00:00Z",
+              "excerpt": "          \"subject_reference\": \"user_541\","
+            }
+          ],
+          "total_matches": 1,
+          "next_offset": null
+        },
+        "origin": "agent"
+      },
+      {
+        "tool": "read",
+        "arguments": {
+          "evidence_id": "evidence_51",
+          "start_line": 1
+        },
+        "result": {
+          "evidence_id": "evidence_51",
+          "captured_at": "2026-09-15T12:00:00Z",
+          "start_line": 1,
+          "total_lines": 58,
+          "text": "{\n  \"exported_at\": \"2026-09-15T12:00:00Z\",\n  \"source\": \"records_assurance_service\",\n  \"snapshots\": [\n    {\n      \"captured_at\": \"2026-09-15T12:00:00Z\",\n      \"data_store\": \"account_service\",\n      \"collection\": \"customer_profiles\",\n      \"records\": []\n    },\n    {\n      \"captured_at\": \"2026-09-15T12:00:00Z\",\n      \"data_store\": \"identity_service\",\n      \"collection\": \"deleted_customer_references\",\n      \"records\": [\n        {\n          \"resource_id\": \"tombstone_440\",\n          \"subject_reference\": \"user_541\",\n          \"name\": null,\n          \"email\": null,\n          \"phone\": null,\n          \"email_hash\": null,\n          \"account_status\": \"DELETED\"\n        },\n        {\n          \"resource_id\": \"tombstone_9178\",\n          \"subject_reference\": \"user_542\",\n          \"name\": \"Kofi Addo\",\n          \"email\": \"addo.kofi@gmail.com\",\n          \"phone\": \"+233 24 991 1328\",\n          \"email_hash\": \"4f4b9c98a05a2dad20e52313cce7809d18c3da544754dcd46d728b0173174b26\",\n          \"account_status\": \"DELETED\"\n        }\n      ]\n    },\n    {\n      \"captured_at\": \"2026-09-15T12:00:00Z\",\n      \"data_store\": \"security_service\",\n      \"collection\": \"security_audit_events\",\n      \"records\": [\n        {\n          \"resource_id\": \"audit_record_6909\",\n          \"subject_reference\": \"user_541\",\n          \"event_name\": \"account_deletion_reviewed\",\n          \"actor_type\": \"automated_privacy_workflow\",\n          \"integrity_seal\": \"sha256:0000000000000000000000000000000000000000000000000000000000001afd\"\n        },\n        {\n          \"resource_id\": \"audit_record_7068\",\n          \"subject_reference\": \"user_542\",\n          \"event_name\": \"account_deletion_reviewed\",\n          \"actor_type\": \"automated_privacy_workflow\",\n          \"integrity_seal\": \"sha256:0000000000000000000000000000000000000000000000000000000000001b9c\"\n        }\n      ]\n    }\n  ]\n}"
+        },
+        "origin": "agent"
+      },
+      {
+        "tool": "search",
+        "arguments": {
+          "query": "a.eze08@gmail.com",
+          "offset": 0
+        },
+        "result": {
+          "matches": [],
+          "total_matches": 0,
+          "next_offset": null
+        },
+        "origin": "agent"
+      },
+      {
+        "tool": "search",
+        "arguments": {
+          "query": "+234 803 052 7943",
+          "offset": 0
+        },
+        "result": {
+          "matches": [],
+          "total_matches": 0,
+          "next_offset": null
+        },
+        "origin": "agent"
+      },
+      {
+        "tool": "search",
+        "arguments": {
+          "query": "1b7bf5a90890498cc6b7d2b50b0580ad1dbfaee7766f5d09cd87ecb548533e9e",
+          "offset": 0
+        },
+        "result": {
+          "matches": [],
+          "total_matches": 0,
+          "next_offset": null
+        },
+        "origin": "agent"
+      },
+      {
+        "tool": "check_coverage",
+        "arguments": {},
+        "result": {
+          "applies": true,
+          "case_id": "case_31",
+          "can_complete": false,
+          "obligations": [
+            {
+              "check": "original_profile_absence",
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "resource_id": null,
+              "result": "UNKNOWN",
+              "proof_ids": [
+                "f9c185d7ac8eead061000c5e"
+              ],
+              "reasons": [
+                "Capture does not explicitly declare complete coverage and its scope",
+                "The original account resource ID remains ungrounded"
+              ]
+            },
+            {
+              "check": "record_policy",
+              "system_id": "identity_service",
+              "resource_id": "tombstone_440",
+              "category": "ACCOUNT_TOMBSTONE",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "35bd34a2ce694a6e1eb5efba"
+              ],
+              "reasons": []
+            },
+            {
+              "check": "record_policy",
+              "system_id": "security_service",
+              "resource_id": "audit_record_6909",
+              "category": "SECURITY_AUDIT_LOG",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "0b9449269716c99ab12208b8"
+              ],
+              "reasons": []
+            }
+          ]
+        },
+        "origin": "agent"
+      },
+      {
+        "tool": "check_coverage",
+        "arguments": {},
+        "result": {
+          "applies": true,
+          "case_id": "case_31",
+          "can_complete": false,
+          "obligations": [
+            {
+              "check": "original_profile_absence",
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "resource_id": null,
+              "result": "UNKNOWN",
+              "proof_ids": [
+                "f9c185d7ac8eead061000c5e"
+              ],
+              "reasons": [
+                "Capture does not explicitly declare complete coverage and its scope",
+                "The original account resource ID remains ungrounded"
+              ]
+            },
+            {
+              "check": "record_policy",
+              "system_id": "identity_service",
+              "resource_id": "tombstone_440",
+              "category": "ACCOUNT_TOMBSTONE",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "35bd34a2ce694a6e1eb5efba"
+              ],
+              "reasons": []
+            },
+            {
+              "check": "record_policy",
+              "system_id": "security_service",
+              "resource_id": "audit_record_6909",
+              "category": "SECURITY_AUDIT_LOG",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "0b9449269716c99ab12208b8"
+              ],
+              "reasons": []
+            }
+          ]
+        },
+        "origin": "wrapper"
+      },
+      {
+        "tool": "finish",
+        "arguments": {
+          "reason": "Cannot certify completion: Capture does not explicitly declare complete coverage and its scope; The original account resource ID remains ungrounded"
+        },
+        "result": {
+          "reason": "Cannot certify completion: Capture does not explicitly declare complete coverage and its scope; The original account resource ID remains ungrounded"
+        },
+        "coverage": {
+          "applies": true,
+          "case_id": "case_31",
+          "can_complete": false,
+          "obligations": [
+            {
+              "check": "original_profile_absence",
+              "system_id": "account_service",
+              "category": "USER_PROFILE",
+              "resource_id": null,
+              "result": "UNKNOWN",
+              "proof_ids": [
+                "f9c185d7ac8eead061000c5e"
+              ],
+              "reasons": [
+                "Capture does not explicitly declare complete coverage and its scope",
+                "The original account resource ID remains ungrounded"
+              ]
+            },
+            {
+              "check": "record_policy",
+              "system_id": "identity_service",
+              "resource_id": "tombstone_440",
+              "category": "ACCOUNT_TOMBSTONE",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "35bd34a2ce694a6e1eb5efba"
+              ],
+              "reasons": []
+            },
+            {
+              "check": "record_policy",
+              "system_id": "security_service",
+              "resource_id": "audit_record_6909",
+              "category": "SECURITY_AUDIT_LOG",
+              "copy": "primary",
+              "result": "PROVEN",
+              "proof_ids": [
+                "0b9449269716c99ab12208b8"
+              ],
+              "reasons": []
+            }
+          ]
+        },
+        "origin": "wrapper"
+      }
+    ],
+    "accepted_facts": 0,
+    "accepted_links": 0,
+    "skills": [
+      "link-account"
+    ],
+    "stop_reason": "wrapper_closed",
+    "playbook": "AUDIT_TOMBSTONE.md",
+    "coverage": {
+      "applies": true,
+      "case_id": "case_31",
+      "can_complete": false,
+      "obligations": [
+        {
+          "check": "original_profile_absence",
+          "system_id": "account_service",
+          "category": "USER_PROFILE",
+          "resource_id": null,
+          "result": "UNKNOWN",
+          "proof_ids": [
+            "f9c185d7ac8eead061000c5e"
+          ],
+          "reasons": [
+            "Capture does not explicitly declare complete coverage and its scope",
+            "The original account resource ID remains ungrounded"
+          ]
+        },
+        {
+          "check": "record_policy",
+          "system_id": "identity_service",
+          "resource_id": "tombstone_440",
+          "category": "ACCOUNT_TOMBSTONE",
+          "copy": "primary",
+          "result": "PROVEN",
+          "proof_ids": [
+            "35bd34a2ce694a6e1eb5efba"
+          ],
+          "reasons": []
+        },
+        {
+          "check": "record_policy",
+          "system_id": "security_service",
+          "resource_id": "audit_record_6909",
+          "category": "SECURITY_AUDIT_LOG",
+          "copy": "primary",
+          "result": "PROVEN",
+          "proof_ids": [
+            "0b9449269716c99ab12208b8"
+          ],
+          "reasons": []
+        }
+      ]
+    },
+    "proof_receipts": [
+      {
+        "tool": "check_record",
+        "result": "PROVEN",
+        "case_id": "case_31",
+        "audit_at": "2026-09-15T12:00:00Z",
+        "resource_id": "tombstone_440",
+        "system_id": "identity_service",
+        "category": "ACCOUNT_TOMBSTONE",
+        "state": "REDACTED",
+        "evidence_id": "evidence_51",
+        "observed_at": "2026-09-15T12:00:00Z",
+        "captured_at": "2026-09-15T12:00:00Z",
+        "source_pointer": "/snapshots/1/records/0",
+        "scope": null,
+        "observation": {
+          "record": {
+            "resource_id": "tombstone_440",
+            "subject_reference": "user_541",
+            "name": null,
+            "email": null,
+            "phone": null,
+            "email_hash": null,
+            "account_status": "DELETED"
+          },
+          "exposed_fields": [],
+          "missing_field_groups": [],
+          "stable_reference_preserved": true
+        },
+        "reasons": [],
+        "proof_id": "35bd34a2ce694a6e1eb5efba"
+      },
+      {
+        "tool": "check_record",
+        "result": "PROVEN",
+        "case_id": "case_31",
+        "audit_at": "2026-09-15T12:00:00Z",
+        "resource_id": "audit_record_6909",
+        "system_id": "security_service",
+        "category": "SECURITY_AUDIT_LOG",
+        "state": "PRESENT",
+        "evidence_id": "evidence_51",
+        "observed_at": "2026-09-15T12:00:00Z",
+        "captured_at": "2026-09-15T12:00:00Z",
+        "source_pointer": "/snapshots/2/records/0",
+        "scope": null,
+        "observation": {
+          "record": {
+            "resource_id": "audit_record_6909",
+            "subject_reference": "user_541",
+            "event_name": "account_deletion_reviewed",
+            "actor_type": "automated_privacy_workflow",
+            "integrity_seal": "sha256:0000000000000000000000000000000000000000000000000000000000001afd"
+          }
+        },
+        "reasons": [],
+        "proof_id": "0b9449269716c99ab12208b8"
+      },
+      {
+        "tool": "check_profile_absence",
+        "result": "UNKNOWN",
+        "case_id": "case_31",
+        "audit_at": "2026-09-15T12:00:00Z",
+        "resource_id": null,
+        "system_id": "account_service",
+        "category": "USER_PROFILE",
+        "state": null,
+        "evidence_id": "evidence_51",
+        "observed_at": "2026-09-15T12:00:00Z",
+        "captured_at": "2026-09-15T12:00:00Z",
+        "source_pointer": "/snapshots/0/records",
+        "scope": null,
+        "observation": {
+          "row_count": 0,
+          "matched_count": 0,
+          "matched_resource_ids": []
+        },
+        "reasons": [
+          "Capture does not explicitly declare complete coverage and its scope",
+          "The original account resource ID remains ungrounded"
+        ],
+        "proof_id": "f9c185d7ac8eead061000c5e"
+      }
+    ]
+  }
+}
