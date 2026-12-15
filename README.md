@@ -1,6 +1,6 @@
 # Ghost Data Still Exists — Local Deletion-Audit Agent
 
-Deterministic audit pipeline paired with local multimodal interpretation and a bounded investigation agent for HackerRank Orchestrate (October 2026). Reads participant files under `dataset/` and writes remediation proposals to `output.csv` at the repository root—it never executes deletions.
+Deterministic audit pipeline paired with local multimodal interpretation and a bounded investigation agent for [HackerRank Orchestrate](https://github.com/loganhutcheson/hackerrank-orchestrate) (October 2026). Reads participant files under `dataset/` and writes remediation proposals to `output.csv` at the repository root—it never executes deletions.
 
 ## Quickstart (macOS / Apple Silicon)
 
